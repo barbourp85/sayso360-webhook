@@ -40,7 +40,23 @@ async function getContact(id) {
 }
 
 async function updateContact(id, customFields) {
-  return ghl('PUT', '/contacts/' + id, { customFields });
+  const url = 'https://services.leadconnectorhq.com/contacts/' + id;
+  const wait = 600 - (Date.now() - lastCall);
+  if (wait > 0) await new Promise(r => setTimeout(r, wait));
+  lastCall = Date.now();
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers: {
+      'Authorization': 'Bearer ' + GHL_KEY(),
+      'Version': '2021-07-28',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ customFields }),
+  });
+  const text = await res.text();
+  if (!res.ok) console.error('[ghl] updateContact failed:', res.status, text.substring(0, 200));
+  else console.log('[ghl] updateContact OK:', id);
+  return text;
 }
 
 async function addTag(id, tag) {
