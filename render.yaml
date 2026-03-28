@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: sayso360-webhook
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: GHL_API_KEY
+        fromEnvVar: GHL_API_KEY
+      - key: GHL_LOCATION_ID
+        fromEnvVar: GHL_LOCATION_ID
+      - key: GHL_OUTBOUND_PIPELINE_ID
+        fromEnvVar: GHL_OUTBOUND_PIPELINE_ID
+      - key: GHL_STAGE_CALL_1
+        fromEnvVar: GHL_STAGE_CALL_1
+      - key: PATRICK_PHONE
+        fromEnvVar: PATRICK_PHONE

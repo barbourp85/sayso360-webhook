@@ -1,0 +1,7 @@
+node_modules/
+.env
+deploy.tar.gz
+.railway-config.json
+deploy-railway.js
+railway-deploy.js
+upload-to-railway.js
